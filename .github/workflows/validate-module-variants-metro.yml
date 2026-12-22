@@ -1,0 +1,44 @@
+name: Metro module variant compatibility
+
+on:
+  workflow_dispatch:
+    inputs:
+      compiler:
+        description: "Compiler PR, commit SHA, npm version/tag, or package URL"
+        required: true
+        default: "9608"
+        type: string
+  pull_request:
+    paths:
+      - "repos/npm/module-variants-metro/**"
+      - "scripts/module-variants-metro.js"
+      - "scripts/compiler-package.js"
+      - ".github/workflows/validate-module-variants-metro.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  module-variants-metro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Compiler support is experimental and may not yet be published.
+      # Keep the resolver-only check green on PRs independently of that feature.
+      - if: github.event_name == 'pull_request'
+        run: |
+          npm ci --prefix repos/npm/module-variants-metro --ignore-scripts
+          npm run test:extensions --prefix repos/npm/module-variants-metro
+      - if: github.event_name == 'workflow_dispatch'
+        run: node scripts/module-variants-metro.js
+        env:
+          RESCRIPT_PACKAGE: ${{ inputs.compiler }}
+      - uses: actions/upload-artifact@v8
+        if: always() && github.event_name == 'workflow_dispatch'
+        with:
+          name: module-variants-metro-results
+          path: artifacts/module-variants-metro
