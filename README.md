@@ -49,6 +49,11 @@ tested on demand. The fixture checks static nested components, implementation-on
 rebuilds, awaited module namespaces, and server-side re-exports. Use
 `RESCRIPT_SCENARIO=incremental` (or the workflow's scenario input) to isolate a case.
 
+The [Metro module-variants sample](repos/npm/module-variants-metro/README.md)
+checks real Android/iOS/web bundle resolution, including native fallback. Its
+compiler-dependent check is opt-in because it requires the experimental feature
+from [compiler PR #9608](https://github.com/rescript-lang/rescript/pull/9608).
+
 ## Contributing a sample
 
 We’re grateful for any repro you can share. Open a PR with our template and tell us:

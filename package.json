@@ -17,6 +17,7 @@
     "test:nextjs-rsc": "bun scripts/nextjs-rsc.js",
     "pretest": "rescript build",
     "test": "bun test --timeout 50000 ./tests",
-    "fmt": "rescript format"
+    "fmt": "rescript format",
+    "test:module-variants-metro": "node scripts/module-variants-metro.js"
   }
 }
