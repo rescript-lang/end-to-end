@@ -37,7 +37,7 @@ jobs:
         run: node scripts/module-variants-metro.js
         env:
           RESCRIPT_PACKAGE: ${{ inputs.compiler }}
-      - uses: actions/upload-artifact@v8
+      - uses: actions/upload-artifact@v7
         if: always() && github.event_name == 'workflow_dispatch'
         with:
           name: module-variants-metro-results
